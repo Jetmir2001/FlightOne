@@ -1,0 +1,204 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlyNow - Flight Results</title>
+  <link rel="stylesheet" href="results.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+<!-- NAVBAR -->
+<header class="navbar">
+  <!-- TOP ROW -->
+  <div class="navbar-top">
+    <div class="logo">
+      <i class="fa-solid fa-plane"></i> FlyHigh
+    </div>
+
+    <nav class="navbar-tabs">
+      <a href="results.html" class="tab active">Flights</a>
+<a href="hotel.html" class="tab">Hotels</a>
+<a href="cars.html" class="tab">Car Hire</a>
+
+    </nav>
+
+  <div class="navbar-actions">
+  <!-- Logged out -->
+  <a href="sign1.html" class="btn-login" id="signinBtn">Login</a>
+  <a href="sign1.html" class="btn-signup" id="signupBtn">Sign Up</a>
+
+  <!-- Logged in -->
+  <div class="user-menu">
+    <div class="user-avatar" id="userAvatar"></div>
+    <div class="user-dropdown">
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  <!-- LOWER SEARCH ROW -->
+  <div class="navbar-search-row">
+    <input type="text" id="nav-from" placeholder="From" />
+    <input type="text" id="nav-to" placeholder="To" />
+    <input type="date" id="nav-departure" />
+    <input type="date" id="nav-return" />
+    <button id="nav-search-btn">Search</button>
+  </div>
+</header>
+
+
+
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+
+    <!-- LEFT FILTER PANEL -->
+    <aside class="filters-panel">
+      <h3>Filters</h3>
+
+      <div class="filter-section">
+        <h4>Stops</h4>
+        <div class="filter-pills" id="stopPills">
+          <button data-value="Direct">Direct</button>
+          <button data-value="1 Stop">1 Stop</button>
+          <button data-value="2+ Stops">2+ Stops</button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h4>Departure Time</h4>
+        <div class="filter-pills" id="depPills">
+          <button data-value="Morning">Morning</button>
+          <button data-value="Afternoon">Afternoon</button>
+          <button data-value="Evening">Evening</button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h4>Arrival Time</h4>
+        <div class="filter-pills" id="arrPills">
+          <button data-value="Morning">Morning</button>
+          <button data-value="Afternoon">Afternoon</button>
+          <button data-value="Evening">Evening</button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h4>Airlines</h4>
+        <label><input type="checkbox" class="airline-filter" value="Qatar Airways"> Qatar Airways</label>
+        <label><input type="checkbox" class="airline-filter" value="Emirates"> Emirates</label>
+        <label><input type="checkbox" class="airline-filter" value="Lufthansa"> Lufthansa</label>
+        <label><input type="checkbox" class="airline-filter" value="Air France"> Air France</label>
+      </div>
+
+      <div class="filter-section">
+        <h4>Price Range (€)</h4>
+        <input type="number" id="minPrice" placeholder="Min">
+        <input type="number" id="maxPrice" placeholder="Max">
+      </div>
+
+      <div class="filter-section">
+        <h4>Baggage</h4>
+        <label><input type="checkbox" class="baggage-filter" value="Carry-on"> Carry-on</label>
+        <label><input type="checkbox" class="baggage-filter" value="Checked"> Checked</label>
+      </div>
+
+      <button id="applyFilters">Apply Filters</button>
+    </aside>
+
+    <!-- RIGHT FLIGHT RESULTS -->
+    <main class="results-container">
+      <div class="sort-bar">
+        <label>Sort by:</label>
+        <select id="sortSelect">
+          <option value="price">Price</option>
+          <option value="duration">Duration</option>
+          <option value="departure">Departure</option>
+        </select>
+      </div>
+
+      <h2 id="results-title"></h2>
+
+      <h3>Outbound Flights</h3>
+      <div id="outboundFlights" class="flight-list"></div>
+
+      <h3>Return Flights</h3>
+      <div id="returnFlights" class="flight-list"></div>
+    </main>
+
+  </div>
+
+  <!-- FOOTER -->
+ <footer class="site-footer">
+  <div class="footer-container">
+
+    <!-- Brand -->
+    <div class="footer-column brand">
+      <h2>FlyNow</h2>
+      <p>
+        Book flights easily, securely, and at the best prices worldwide.
+        Your journey starts with us.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#">Flights</a></li>
+        <li><a href="#">Destinations</a></li>
+        <li><a href="#">Special Deals</a></li>
+        <li><a href="#">Travel Guide</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-column">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Booking Policy</a></li>
+        <li><a href="#">Refunds</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="footer-column newsletter">
+      <h3>Stay Updated</h3>
+      <p>Get flight deals & travel tips directly to your inbox.</p>
+      <form>
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <p>© 2026 FlyNow. All rights reserved.</p>
+  </div>
+</footer>
+
+
+  <script src="results.js"></script>
+
+
+
+
+
+
+
+
+   <div class="loading-overlay show" id="pageLoader">
+    <div class="spinner"></div>
+    <p>Loading flights...</p>
+  </div>
+
+</body>
+</html>

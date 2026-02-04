@@ -1,0 +1,122 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlyNow | Login & Signup</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+  <!-- CSS -->
+  <link rel="stylesheet" href="sign1.css" />
+</head>
+<body>
+
+<div class="auth-container">
+
+  <!-- LEFT BRAND -->
+  <div class="auth-left">
+    <div class="brand">
+      <i class="fa-solid fa-plane-departure"></i>
+      <h1>FlyNow</h1>
+    </div>
+    <p class="tagline">Book smarter. Travel better.</p>
+    <div class="features">
+      <div><i class="fa-solid fa-check"></i> Best prices</div>
+      <div><i class="fa-solid fa-check"></i> Secure booking</div>
+      <div><i class="fa-solid fa-check"></i> Fast checkout</div>
+    </div>
+  </div>
+
+  <!-- RIGHT AUTH -->
+  <div class="auth-right">
+
+    <!-- TABS -->
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" data-tab="login">Login</button>
+      <button type="button" class="auth-tab" data-tab="signup">Sign up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm" class="auth-form active" novalidate>
+      <h2>Welcome back</h2>
+      <p class="subtitle">Sign in to your account</p>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" required />
+        <small class="error"></small>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required />
+        <small class="error"></small>
+      </div>
+
+      <div class="auth-options">
+        <label class="remember">
+          <input type="checkbox" id="rememberMe">
+          Remember me
+        </label>
+
+        <button type="button" class="forgot-btn" id="forgotBtn">Forgot password?</button>
+      </div>
+
+      <button type="submit" class="cta-btn">Login</button>
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form id="signupForm" class="auth-form" novalidate>
+      <h2>Create account</h2>
+      <p class="subtitle">Start your journey</p>
+
+      <div class="input-group">
+        <label>Full name</label>
+        <input type="text" id="signupName" required />
+        <small class="error"></small>
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="signupEmail" required />
+        <small class="error"></small>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="signupPassword" required />
+        <small class="error"></small>
+      </div>
+
+      <div class="input-group">
+        <label>Confirm password</label>
+        <input type="password" id="signupConfirm" required />
+        <small class="error"></small>
+      </div>
+
+      <button type="submit" class="cta-btn">Create account</button>
+    </form>
+
+  </div>
+</div>
+
+<!-- FORGOT PASSWORD MODAL -->
+<div class="modal" id="forgotModal">
+  <div class="modal-box">
+    <h3>Reset Password</h3>
+    <p>Enter your email to receive reset instructions.</p>
+    <input type="email" id="resetEmail" placeholder="Your email" />
+    <div class="modal-actions">
+      <button id="sendReset" class="cta-btn">Send Reset</button>
+      <button id="closeModal" class="secondary-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="sign1.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlyNow - Car Hire</title>
+  <link rel="stylesheet" href="cars.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-container">
+
+    <!-- LEFT -->
+    <div class="nav-left">
+      <div class="logo">CarRent</div>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="nav-right" id="navMenu">
+
+      <!-- SEARCH BAR -->
+      <div class="nav-search">
+        <input type="text" placeholder="Pick-Up Location">
+        <input type="date">
+        <input type="date">
+        <button class="search-btn">Search</button>
+        <a href="flight.html" class="flights">Flights  </a>
+      </div>
+
+      <!-- AUTH BUTTONS (logged out) -->
+      <div class="nav-auth">
+                <a href="sign1.html" class="signin-btn" id="signinBtn">Sign in</a>
+
+        
+      </div>
+
+        <!-- USER -->
+    <div class="user-menu">
+      <div class="user-avatar" id="userAvatar"></div>
+      <div class="user-dropdown" id="userDropdown">
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+
+    </div>
+  </div>
+</header>
+
+
+
+
+<!-- MAIN LAYOUT -->
+<!-- MAIN LAYOUT --> <div class="main">
+   <!-- FILTERS PANEL --> <aside>
+     <h3>Filters</h3>
+      <div class="filter-group" id="typePills">
+         <h4>Car Type</h4>
+          <button data-value="Economy">Economy</button> <button data-value="Compact">Compact</button>
+           <button data-value="SUV">SUV</button>
+            <button data-value="Luxury">Luxury</button>
+             <button data-value="Van">Van</button> </div> 
+             <div class="filter-group" id="transPills">
+               <h4>Transmission</h4> <button data-value="Automatic">Automatic</button>
+                <button data-value="Manual">Manual</button> 
+              </div> <div class="filter-group" id="fuelPills"> 
+                <h4>Fuel Type</h4> <button data-value="Petrol">Petrol</button>
+                 <button data-value="Diesel">Diesel</button> 
+                 <button data-value="Hybrid">Hybrid</button> 
+                 <button data-value="Electric">Electric</button> </div>
+                  <div class="filter-group" id="seatPills"> <h4>Seats</h4>
+                     <button data-value="2">2</button> <button data-value="4">4</button> 
+                     <button data-value="5">5</button> <button data-value="7">7</button> 
+                    </div> <div class="filter-group" id="brandCheckboxes"> <h4>Brands</h4>
+                       <label><input type="checkbox" class="brand-filter" value="Toyota"> Toyota</label>
+                        <label><input type="checkbox" class="brand-filter" value="BMW"> BMW</label> 
+                        <label><input type="checkbox" class="brand-filter" value="Audi"> Audi</label> 
+                        <label><input type="checkbox" class="brand-filter" value="Volkswagen"> Volkswagen</label>
+                         <label><input type="checkbox" class="brand-filter" value="Mercedes"> Mercedes</label> 
+                        </div> <div class="filter-group"> <h4>Price (€ / day)</h4> <input type="number" id="minPrice" placeholder="Min">
+                           <input type="number" id="maxPrice" placeholder="Max"> </div> 
+                           <button id="applyFilters">Apply Filters</button> 
+                           <button id="resetFilters" class="reset-btn">Reset Filters</button>
+                           </aside> <!-- RESULTS PANEL --> <section> <div class="controls"> 
+                            <input type="text" id="searchCars" placeholder="Search cars..."> 
+                            <select id="sortSelect"> <option value="">Sort</option> 
+                              <option value="priceLow">Price: Low to High</option>
+                               <option value="priceHigh">Price: High to Low</option> 
+                               <option value="seatsHigh">Most Seats</option> 
+                               <option value="brandAZ">Brand A–Z</option> 
+                              </select> </div> <div id="carResults"></div> 
+                            </section> </div>
+
+<script src="cars.js"></script>
+
+
+
+
+<footer class="car-footer">
+  <div class="car-footer-container">
+
+    <!-- Brand -->
+    <div class="footer-col brand">
+      <h2>DriveNow</h2>
+      <p>
+        Reliable car rentals with transparent pricing.
+        Drive comfortably, wherever your journey takes you.
+      </p>
+    </div>
+
+    <!-- Services -->
+    <div class="footer-col">
+      <h3>Services</h3>
+      <ul>
+        <li><a href="#">Car Rental</a></li>
+        <li><a href="#">Airport Pickup</a></li>
+        <li><a href="#">Long-Term Rental</a></li>
+        <li><a href="#">Luxury Cars</a></li>
+      </ul>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-col">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Locations</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-col">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Insurance Info</a></li>
+        <li><a href="#">Cancellation Policy</a></li>
+        <li><a href="#">Contact Support</a></li>
+      </ul>
+    </div>
+
+
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 DriveNow. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

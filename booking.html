@@ -1,0 +1,315 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlyNow - Booking</title>
+  <link rel="stylesheet" href="booking.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+  <!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+
+    <!-- LEFT -->
+    <div class="nav-left">
+      <div class="logo">
+        <i class="fa-solid fa-plane"></i> <span>FlyNow</span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="results.html" class="active">Flights</a></li>
+        <li><a href="#">Hotels</a></li>
+        <li><a href="#">Car Hire</a></li>
+      </ul>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="nav-right">
+    <a href="sign1.html" class="btn-login" id="loginBtn">Log in</a>
+  <a href="sign1.html" class="btn-signup" id="signupBtn">Sign up</a>
+
+
+        <!-- USER MENU (hidden by default) -->
+  <div class="user-menu hidden">
+    <span class="user-name"></span>
+    <button class="logout-btn">Logout</button>
+  </div>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+
+  <!-- MAIN BOOKING CONTAINER -->
+  <main class="booking-container">
+
+    <!-- LEFT SIDE -->
+    <section class="left-section">
+
+      <!-- Passenger Details -->
+      <div class="booking-card passenger-section">
+        <div class="section-header">
+          <h2><i class="fas fa-user"></i> Passenger Details</h2>
+          <button type="button" id="addPassengerBtn" class="btn-add">
+            <i class="fas fa-plus"></i> Add Passenger
+          </button>
+        </div>
+        <form id="passengerForm">
+          <div id="passengerContainer" class="passenger-container">
+            <!-- Passenger cards dynamically added -->
+          </div>
+        </form>
+      </div>
+
+      
+
+
+   
+
+
+      <!-- Seat Selection -->
+      <div class="booking-card">
+        <h2>Seat Selection</h2>
+        <div class="seat-legend">
+          <span><span class="seat available"></span> Available</span>
+          <span><span class="seat selected"></span> Selected</span>
+          <span><span class="seat occupied"></span> Occupied</span>
+          <span><span class="seat business"></span> Business Class</span>
+        </div>
+        <div class="airplane">
+          <div id="seatMap" class="seat-map"></div>
+        </div>
+        <p id="selectedSeatInfo" class="seat-info">No seat selected</p>
+      </div>
+
+      <!-- Luggage Selection -->
+      <div class="booking-card">
+        <h2>Luggage Options</h2>
+        <div class="luggage-options">
+          <div class="luggage-item" data-weight="0">
+            <img src="https://cdn-icons-png.flaticon.com/512/2997/2997923.png" alt="No bag">
+            <p>No Checked Bag</p>
+          </div>
+          <div class="luggage-item" data-weight="15">
+            <img src="https://cdn-icons-png.flaticon.com/512/1973/1973928.png" alt="15kg">
+            <p>15kg Bag – €20</p>
+          </div>
+          <div class="luggage-item" data-weight="23">
+            <img src="https://cdn-icons-png.flaticon.com/512/1973/1973950.png" alt="23kg">
+            <p>23kg Bag – €30</p>
+          </div>
+        </div>
+      </div>
+
+
+      <!--travel insurace-->
+      <!-- ===================== TRAVEL INSURANCE ===================== -->
+<section id="insuranceSection" class="section-card">
+  <h2 class="section-title">🛡️ Travel Insurance</h2>
+  <p class="section-sub">
+    Protect your trip from unexpected cancellations, delays, and emergencies.
+  </p>
+
+  <div class="insurance-options">
+
+    <!-- Basic Plan -->
+    <div class="insurance-card" data-price="9.99">
+      <h3 class="plan-title">Basic Protection</h3>
+      <p class="plan-price">€9.99</p>
+      <ul class="plan-list">
+        <li>Trip Cancellation up to €500</li>
+        <li>Lost Luggage: €300</li>
+        <li>Travel Delay: €100</li>
+      </ul>
+      <button class="select-plan-btn">Select Basic</button>
+    </div>
+
+    <!-- Standard Plan -->
+    <div class="insurance-card recommended" data-price="19.99">
+      <div class="recommended-badge">Recommended</div>
+      <h3 class="plan-title">Standard Protection</h3>
+      <p class="plan-price">€19.99</p>
+      <ul class="plan-list">
+        <li>Trip Cancellation up to €1,500</li>
+        <li>Lost Luggage: €1,000</li>
+        <li>Travel Delay: €350</li>
+        <li>Medical Assistance: €10,000</li>
+      </ul>
+      <button class="select-plan-btn">Select Standard</button>
+    </div>
+
+    <!-- Premium Plan -->
+    <div class="insurance-card" data-price="39.99">
+      <h3 class="plan-title">Premium Protection</h3>
+      <p class="plan-price">€39.99</p>
+      <ul class="plan-list">
+        <li>Trip Cancellation up to €5,000</li>
+        <li>Lost Luggage: €2,500</li>
+        <li>Travel Delay: €800</li>
+        <li>Medical Assistance: €50,000</li>
+        <li>Emergency Evacuation</li>
+      </ul>
+      <button class="select-plan-btn">Select Premium</button>
+    </div>
+
+  </div>
+
+  <div id="insuranceSelected" class="selected-info hidden">
+    <p><strong>Selected Insurance:</strong> <span id="insuranceName"></span></p>
+    <p><strong>Price:</strong> €<span id="insurancePrice"></span></p>
+    <button id="removeInsurance" class="remove-btn">Remove Insurance</button>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- RIGHT: SUMMARY -->
+  <aside class="right-section">
+    <h2>🧾 Flight Summary</h2>
+    <div class="flight-details">Outbound: NYC → Paris</div>
+    <div class="flight-details">Return: Paris → NYC</div>
+    <div class="total-price">Total: €860</div>
+  </aside>
+
+</main>
+
+
+<section class="payment-section">
+  <h2><i class="fa-solid fa-plane"></i> Flight Payment</h2>
+  <div class="payment-container">
+    <!-- Card Preview -->
+    <div class="card-preview-container">
+      <div class="card-preview" id="card-preview">
+        <div class="card-front">
+          <div class="card-chip"></div>
+          <div class="card-number" id="card-number-preview">#### #### #### ####</div>
+          <div class="card-name-expiry">
+            <span id="card-name-preview">FULL NAME</span>
+            <span id="card-expiry-preview">MM/YY</span>
+          </div>
+        </div>
+        <div class="card-back">
+          <div class="magnetic-strip"></div>
+          <div class="cvv-label">CVV</div>
+          <div class="cvv-value" id="card-cvv-preview">###</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Form -->
+    <form id="payment-form">
+      <label>
+        Cardholder Name 
+        <input type="text" id="card-name" placeholder="John Doe" required>
+        <small class="error" id="name-error"></small>
+      </label>
+      <label>
+        Card Number
+        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+        <small class="error" id="number-error"></small>
+      </label>
+      <label>
+        Expiry Date
+        <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" required>
+        <small class="error" id="expiry-error"></small>
+      </label>
+      <label>
+        CVV
+        <input type="text" id="card-cvv" placeholder="123" maxlength="3" required>
+        <small class="error" id="cvv-error"></small>
+      </label>
+      <button type="submit">Pay Now</button>
+    </form>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+<!-- ========================= FOOTER ========================= -->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Branding -->
+    <div class="footer-brand">
+      <div class="logo">✈️ FlyNow</div>
+      <p>Your trusted partner for flights worldwide.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="results.html">Flights</a></li>
+        <li><a href="#">Hotels</a></li>
+        <li><a href="#">Car Hire</a></li>
+        <li><a href="#">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <p>Email: support@flynow.com</p>
+      <p>Phone: +1 234 567 890</p>
+      <p>Address: 123 Aviation St, Travel City</p>
+    </div>
+
+    <!-- Payment Methods -->
+    <div class="footer-payments">
+      <h4>We Accept</h4>
+      <div class="payment-logos">
+        <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa">
+        <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="MasterCard">
+        <img src="https://img.icons8.com/color/48/000000/amex.png" alt="Amex">
+        <img src="https://img.icons8.com/color/48/000000/paypal.png" alt="PayPal">
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <p>© 2025 FlyNow. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<!-- PAYMENT SUCCESS MODAL -->
+<div class="payment-modal hidden" id="paymentModal">
+  <div class="payment-modal-content">
+    <h2>Payment Successful!</h2>
+    <p>Your flight has been booked successfully.</p>
+    <button id="closeModalBtn">Close</button>
+  </div>
+</div>
+
+
+
+  <script src="booking.js"></script>
+</body>
+</html>
+
+

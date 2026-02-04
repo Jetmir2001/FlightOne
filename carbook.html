@@ -1,0 +1,365 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Booking - FlyHigh</title>
+  <link rel="stylesheet" href="carbook.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="logo">✈️ FlyHigh</div>
+      <nav>
+        <a href="flight.html">Flights</a>
+        <a href="cars.html" class="active">Car Hire</a>
+        <a href="hotel.html">Hotels</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- STEP PROGRESS -->
+   
+    <div class="layout">
+
+      <!-- LEFT PANEL -->
+      <aside class="left-panel">
+
+        <!-- CAR INFO -->
+        <h2 id="carName" class="car-title">Car Name</h2>
+        <img id="carImage" class="car-img" alt="Car">
+
+        <p id="carSpecs" class="specs"></p>
+        <div id="carBadges" class="badges"></div>
+
+        <!-- EXTRAS -->
+        <section class="box">
+          <h3>Optional Extras</h3>
+
+          <label class="checkbox-item">
+            <input type="checkbox" class="extra" data-price="120" value="Additional driver">
+            Additional Driver — €120
+          </label>
+
+          <label class="checkbox-item">
+            <input type="checkbox" class="extra" data-price="120" value="GPS">
+            GPS — €120
+          </label>
+
+          <label class="checkbox-item">
+            <input type="checkbox" class="extra" data-price="120" value="Baby seat">
+            Baby Seat — €120
+          </label>
+
+          <label class="checkbox-item">
+            <input type="checkbox" class="extra" data-price="120" value="Child seat">
+            Child Seat — €120
+          </label>
+        </section>
+
+        <!-- INSURANCE -->
+        <section class="box">
+          <h3>Insurance Options</h3>
+
+          <label class="insurance-item">
+            <input type="radio" name="insurance" data-price="0" value="None" checked>
+            <div>
+              <span class="ins-title">No Insurance</span>
+              <small>You pay all damage costs</small>
+            </div>
+            <span class="ins-price">€0</span>
+          </label>
+
+          <label class="insurance-item">
+            <input type="radio" name="insurance" data-price="85" value="Basic">
+            <div>
+              <span class="ins-title">Basic Cover</span>
+              <small>Damage up to €1,000 covered</small>
+            </div>
+            <span class="ins-price">€85</span>
+          </label>
+
+          <label class="insurance-item">
+            <input type="radio" name="insurance" data-price="160" value="Full Protection">
+            <div>
+              <span class="ins-title">Full Protection</span>
+              <small>Zero excess + theft & damage</small>
+            </div>
+            <span class="ins-price">€160</span>
+          </label>
+        </section>
+
+        <!-- FUEL -->
+        <section class="box">
+          <h3>Fuel Policy</h3>
+
+          <label class="radio-item">
+            <input type="radio" name="fuel" value="Same to same" checked>
+            Same to Same
+          </label>
+
+          <label class="radio-item">
+            <input type="radio" name="fuel" value="Full to full">
+            Full to Full
+          </label>
+        </section>
+
+        <!-- DEPOSIT -->
+        <section class="box">
+          <h3>Refundable Deposit</h3>
+          <div class="deposit-box">
+            <p>Your card will be temporarily charged:</p>
+            <h4>€350.00</h4>
+            <small>Fully refunded if the car is returned without damage</small>
+          </div>
+        </section>
+
+        <!-- MILEAGE -->
+        <section class="box">
+          <h3>Mileage Policy</h3>
+
+          <div class="mileage-item">
+            <span>Daily Limit</span>
+            <strong>300 km/day</strong>
+          </div>
+
+          <div class="mileage-item">
+            <span>Extra KM Charge</span>
+            <strong>€0.45 per km</strong>
+          </div>
+        </section>
+
+        <!-- COMPANY -->
+        <section class="box">
+          <h3>Rental Company</h3>
+
+          <div class="company-box">
+            <img src="enter2.jpg" class="company-logo">
+            <div>
+              <h4>Enterprise Rental</h4>
+              <p class="company-rating">⭐ 4.6 / 5 — Excellent</p>
+              <small>Fast pick-up • New cars • No hidden fees</small>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- RIGHT PANEL -->
+      <section class="right-panel">
+
+        <h3 class="section-title">Pick-up & Drop-off</h3>
+
+        <div class="grid-2">
+          <div>
+            <label>Pick-up</label>
+            <input type="datetime-local" id="pickupDate">
+            <small>Skopje Airport · In Terminal</small>
+          </div>
+
+          <div>
+            <label>Drop-off</label>
+            <input type="datetime-local" id="dropoffDate">
+            <small>Skopje Airport · In Terminal</small>
+          </div>
+        </div>
+
+        <h3 class="section-title">Driver Details</h3>
+
+        <div class="form">
+          <label>First Name<input id="firstName" type="text"></label>
+          <label>Last Name<input id="lastName" type="text"></label>
+          <label>Email<input id="email" type="email"></label>
+          <label>Phone<input id="phone" type="tel"></label>
+          <label>Date of Birth<input id="dob" type="date"></label>
+        </div>
+
+        <h3 class="section-title">Booking Summary</h3>
+        <div class="summary">
+          <p>Rental: €<span id="rentalPrice">0</span></p>
+          <p>Insurance: €<span id="insurancePrice">0</span></p>
+          <p>Extras: €<span id="extrasPrice">0</span></p>
+          <hr>
+          <p class="total">Total: €<span id="totalPrice">0</span></p>
+        </div>
+
+        <div class="actions">
+          <button id="bookNow" class="primary-btn">Secure Payment</button>
+          <button id="payPickup" class="secondary-btn">Pay at Pick-up</button>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- PAYMENT MODAL -->
+  <div id="paymentModal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+
+      <h2>Secure Payment</h2>
+
+      <label>Cardholder Name</label>
+      <input type="text">
+
+      <label>Card Number</label>
+      <input type="text">
+
+      <label>Expiry</label>
+      <input type="month">
+
+      <label>CVV</label>
+      <input type="number">
+
+      <button class="pay-btn">Pay Now</button>
+    </div>
+  </div>
+
+
+
+<section class="rental-conditions">
+
+  <h2>Rental Conditions & Requirements</h2>
+
+  <div class="condition-grid">
+
+    <div class="condition-box">
+      <h3>Driver Requirements</h3>
+      <ul>
+        <li>Minimum age: 21 years</li>
+        <li>Valid driver’s license held for at least 2 years</li>
+        <li>Passport or national ID required at pickup</li>
+        <li>Credit or debit card in driver’s name</li>
+      </ul>
+    </div>
+
+    <div class="condition-box">
+      <h3>Insurance & Coverage</h3>
+      <ul>
+        <li>Collision Damage Waiver (CDW) included</li>
+        <li>Theft Protection included</li>
+        <li>Optional full insurance available</li>
+        <li>Zero-excess coverage optional</li>
+      </ul>
+    </div>
+
+    <div class="condition-box">
+      <h3>Fuel & Mileage</h3>
+      <ul>
+        <li>Full-to-Full fuel policy</li>
+        <li>Unlimited mileage on most cars</li>
+        <li>Return car with same fuel level</li>
+      </ul>
+    </div>
+
+    <div class="condition-box">
+      <h3>Pick-up Requirements</h3>
+      <ul>
+        <li>Present booking confirmation</li>
+        <li>Bring driver’s license + ID</li>
+        <li>Credit/debit card for deposit</li>
+        <li>Arrive within 1 hour of selected pickup time</li>
+      </ul>
+    </div>
+
+    <div class="condition-box">
+      <h3>Additional Charges</h3>
+      <ul>
+        <li>Late return fee may apply</li>
+        <li>Young driver fee applies for ages 21–24</li>
+        <li>Cross-border travel requires approval</li>
+        <li>Airport surcharge included in total price</li>
+      </ul>
+    </div>
+
+    <div class="condition-box">
+      <h3>Cancellation Policy</h3>
+      <ul>
+        <li>Free cancellation up to 48 hours before pickup</li>
+        <li>Partial refund for late cancellations</li>
+        <li>No-show results in non-refundable booking</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <h4>FlyNow</h4>
+      <p>Your trusted partner for flights, hotels and car rentals around the world.</p>
+
+      <div class="payments">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Paypal_2014_logo.png" alt="PayPal">
+      </div>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Investors</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Contact us</a></li>
+        <li><a href="#">Cancellation Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="socials">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+
+
+ 
+
+ 
+
+  <script src="carbook.js"></script>
+</body>
+</html>

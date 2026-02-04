@@ -1,0 +1,971 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background:
+    radial-gradient(1200px 600px at top, #eef3ff 0%, transparent 60%),
+    linear-gradient(180deg, #f5f7fb 0%, #eef1f8 100%);
+  color: var(--text-primary);
+  color: #333;
+}
+
+
+/* ---------------- NAVBAR ---------------- */
+
+.navbar {
+   background: linear-gradient(180deg, #000000, #02013d);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  padding: 16px 40px;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+nav a.active {
+  color: #1a73e8;
+}
+
+.logo{
+  color: whitesmoke;
+  font-size: 30px;
+  font-weight: 600;
+
+}
+
+
+/* ---------------- CONTAINER ---------------- */
+
+.container {
+  max-width: 1200px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+
+/* ---------------- STEPS ---------------- */
+
+.steps {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.step {
+  flex: 1;
+  padding-bottom: 12px;
+  text-align: center;
+  border-bottom: 3px solid #d5d5d5;
+  color: #777;
+  font-weight: 600;
+}
+
+.step.active {
+  border-color: #1a73e8;
+  color: #1a73e8;
+}
+
+
+/* ---------------- MAIN LAYOUT ---------------- */
+
+.layout {
+  display: flex;
+  gap: 20px;
+}
+
+.left-panel {
+  width: 35%;
+  background: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.right-panel {
+  width: 65%;
+  background: #fff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+
+/* ---------------- CAR INFO ---------------- */
+
+/* ===================== CAR INFO ===================== */
+
+.car-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: #0f172a; /* deep neutral */
+}
+
+/* Car image with depth */
+.car-img {
+  width: 100%;
+  border-radius: 18px;
+  margin: 18px 0 22px;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.15);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.car-img:hover {
+  transform: scale(1.015);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+}
+
+/* Premium badges */
+.badges span {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(180deg, #eef3ff, #ffffff);
+  padding: 6px 12px;
+  border-radius: 999px; /* pill shape */
+  color: #1a73e8;
+  margin: 6px 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(26, 115, 232, 0.2);
+  box-shadow: 0 3px 8px rgba(26, 115, 232, 0.12);
+}
+
+
+/* ---------------- BOX SECTIONS ---------------- */
+
+/* ===================== BOX SECTIONS ===================== */
+
+.box {
+  margin-top: 28px;
+}
+
+/* Section titles */
+.box h3 {
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+  letter-spacing: -0.3px;
+  position: relative;
+}
+
+/* subtle accent line */
+.box h3::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  background: linear-gradient(90deg, #1a73e8, #60a5fa);
+  border-radius: 3px;
+  margin-top: 6px;
+}
+
+.checkbox-item,
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+/* Hover micro-interaction */
+.checkbox-item:hover,
+.radio-item:hover {
+  background: rgba(26, 115, 232, 0.06);
+  transform: translateX(4px);
+}
+
+/* Input refinement */
+.checkbox-item input,
+.radio-item input {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+
+
+
+
+/* ---------------- INSURANCE ---------------- */
+
+
+/* ===================== INSURANCE (PREMIUM) ===================== */
+
+.box h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a73e8;
+  letter-spacing: -0.3px;
+  margin-bottom: 18px;
+}
+
+/* Insurance row */
+.insurance-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #ffffff, #f9fbff);
+  border: 1px solid rgba(26, 115, 232, 0.12);
+  transition: all 0.28s ease;
+}
+
+/* Hover = premium micro interaction */
+.insurance-item:hover {
+  background: linear-gradient(180deg, #eef3ff, #ffffff);
+  transform: translateX(6px);
+  box-shadow: 0 10px 25px rgba(26, 115, 232, 0.18);
+}
+
+/* Remove divider lines (cards look better) */
+.insurance-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Left title */
+.ins-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+  letter-spacing: -0.2px;
+}
+
+/* Right price badge */
+.ins-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a73e8;
+  background: rgba(26, 115, 232, 0.08);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+
+.insurance-item.active {
+  background: linear-gradient(180deg, #eaf1ff, #ffffff);
+  border-color: #1a73e8;
+  box-shadow: 0 14px 30px rgba(26, 115, 232, 0.35);
+}
+
+
+/* ---------------- DEPOSIT ---------------- */
+
+/* ===================== DEPOSIT (PREMIUM) ===================== */
+
+.deposit-box {
+  background: linear-gradient(180deg, #eef3ff, #ffffff);
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(26, 115, 232, 0.25);
+  box-shadow: 0 10px 28px rgba(26, 115, 232, 0.18);
+  margin-top: 14px;
+  position: relative;
+}
+
+/* subtle accent strip */
+.deposit-box::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 4px;
+  height: calc(100% - 28px);
+  background: linear-gradient(180deg, #1a73e8, #60a5fa);
+  border-radius: 4px;
+}
+
+/* Title */
+.deposit-box h4 {
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a73e8;
+  letter-spacing: -0.2px;
+}
+
+/* ---------------- MILEAGE ---------------- */
+/* ===================== MILEAGE (PREMIUM) ===================== */
+
+.mileage-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px;
+  border-radius: 10px;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+/* soft divider instead of hard line */
+.mileage-item:not(:last-child) {
+  border-bottom: 1px dashed rgba(15, 23, 42, 0.08);
+}
+
+/* micro interaction */
+.mileage-item:hover {
+  background: rgba(26, 115, 232, 0.04);
+  transform: translateX(4px);
+}
+
+
+/* ---------------- COMPANY ---------------- */
+
+/* ===================== COMPANY INFO (PREMIUM) ===================== */
+
+.company-box {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff, #f8faff);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Subtle lift on hover */
+.company-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+}
+
+
+.company-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
+}
+
+
+/* ---------------- RIGHT PANEL ---------------- */
+
+/* ===================== SECTION TITLE (PREMIUM) ===================== */
+
+.section-title {
+  margin: 26px 0 14px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: #1a73e8;
+  position: relative;
+}
+
+/* subtle underline accent */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 3px;
+  background: linear-gradient(90deg, #1a73e8, #60a5fa);
+  border-radius: 3px;
+  margin-top: 6px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+
+.form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.1px;
+}
+
+
+/* ===================== INPUT FIELDS ===================== */
+/* ===================== INPUT FIELDS (PREMIUM) ===================== */
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="datetime-local"] {
+  padding: 14px 16px;
+  font-size: 14.5px;
+  font-weight: 500;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1.5px solid rgba(15, 23, 42, 0.15);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Focus = soft glow, not harsh */
+input:focus {
+  border-color: #1a73e8;
+  box-shadow:
+    0 0 0 3px rgba(26, 115, 232, 0.15),
+    inset 0 0 0 1px rgba(26, 115, 232, 0.3);
+}
+
+/* Hover feedback */
+input:hover {
+  border-color: rgba(26, 115, 232, 0.5);
+}
+
+
+input:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* ---------------- SUMMARY ---------------- */
+
+/* ===================== SUMMARY (PREMIUM) ===================== */
+
+.summary {
+  background: linear-gradient(180deg, #eef3ff, #ffffff);
+  padding: 22px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(26, 115, 232, 0.25);
+  box-shadow: 0 14px 40px rgba(26, 115, 232, 0.18);
+  position: relative;
+}
+
+/* subtle top accent */
+.summary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #1a73e8, #60a5fa);
+  border-radius: 18px 18px 0 0;
+}
+
+.summary p {
+  margin: 10px 0;
+  font-size: 14.5px;
+  color: #475569;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Total row highlight */
+.summary .total {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(15, 23, 42, 0.15);
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+
+/* ---------------- BUTTONS ---------------- */
+
+/* ===================== PRIMARY BUTTON ===================== */
+
+.primary-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #1a73e8, #2563eb);
+  color: #ffffff;
+  border: none;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 14px 40px rgba(37, 99, 235, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 55px rgba(37, 99, 235, 0.55);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+
+/* ===================== SECONDARY BUTTON ===================== */
+
+.secondary-btn {
+  flex: 1;
+  background: rgba(15, 23, 42, 0.04);
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  padding: 16px;
+  font-size: 15.5px;
+  font-weight: 600;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.secondary-btn:hover {
+  background: rgba(26, 115, 232, 0.08);
+  color: #1a73e8;
+}
+
+
+.actions {
+  margin-top: 30px;
+  display: flex;
+  gap: 16px;
+}
+
+/* ---------------- MODAL ---------------- */
+
+/* ===================== MODAL (PREMIUM) ===================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(600px 300px at center, rgba(255,255,255,0.08), transparent),
+    rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: linear-gradient(180deg, #ffffff, #f9fbff);
+  padding: 32px 34px;
+  width: 360px;
+  border-radius: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.35);
+  animation: modalIn 0.35s ease;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.close {
+  float: right;
+  font-size: 20px;
+  color: #64748b;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.close:hover {
+  color: #1a73e8;
+}
+
+.pay-btn {
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px;
+  background: linear-gradient(135deg, #1a73e8, #2563eb);
+  color: #ffffff;
+  border: none;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pay-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 55px rgba(37, 99, 235, 0.6);
+}
+
+.pay-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    width: 92%;
+    padding: 26px;
+  }
+}
+
+
+/* ---------------- RESPONSIVE ---------------- */
+
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+  }
+  .left-panel, .right-panel {
+    width: 100%;
+  }
+}
+
+
+
+/* ===================== RENTAL CONDITIONS ===================== */
+/* ===================== RENTAL CONDITIONS (PREMIUM) ===================== */
+
+.rental-conditions {
+  padding: 70px 20px;
+  background: linear-gradient(180deg, #f2f5fc, #ffffff);
+  font-family: 'Poppins', sans-serif;
+}
+
+.rental-conditions h2 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 55px;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+}
+
+/* Grid Layout */
+.condition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Premium Glass Cards */
+.condition-box {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  padding: 28px;
+  border-radius: 14px;
+  border: 1px solid rgba(200, 210, 230, 0.4);
+  box-shadow: 0 6px 18px rgba(0, 0, 80, 0.07);
+  transition: 0.3s ease;
+}
+
+.condition-box:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 26px rgba(0, 0, 80, 0.12);
+}
+
+/* Titles */
+.condition-box h3 {
+  font-size: 19px;
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: #1e293b;
+  letter-spacing: -0.3px;
+}
+
+/* Text list */
+.condition-box ul {
+  padding-left: 18px;
+}
+
+.condition-box ul li {
+  font-size: 14.5px;
+  color: #475569;
+  margin-bottom: 8px;
+  line-height: 1.55;
+  position: relative;
+}
+
+/* Optional checkmark bullet style */
+.condition-box ul li::before {
+  content: "✔";
+  color: #0077ff;
+  font-size: 11px;
+  margin-right: 7px;
+  position: absolute;
+  left: -18px;
+  top: 2px;
+}
+
+/* ===================== RESPONSIVE ===================== */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .condition-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rental-conditions h2 {
+    font-size: 26px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .condition-grid {
+    grid-template-columns: 1fr;
+  }
+  .condition-box {
+    padding: 22px;
+  }
+  .rental-conditions h2 {
+    font-size: 24px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===================== FOOTER ===================== */
+.footer {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 50px 20px 30px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Grid container */
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+/* Column titles */
+.footer-col h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+/* Text */
+.footer-col p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+}
+
+/* Lists */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #cbd5e1;
+  font-size: 14px;
+  transition: 0.25s;
+}
+
+.footer-col ul li a:hover {
+  color: #3b82f6;
+}
+
+/* ===================== PAYMENT ICONS ===================== */
+.payments img {
+  width: 45px;
+  height: auto;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+  transition: 0.25s;
+}
+
+.payments img:hover {
+  opacity: 1;
+}
+
+/* ===================== SOCIAL ICONS ===================== */
+.socials a {
+  color: #cbd5e1;
+  font-size: 20px;
+  margin-right: 15px;
+  transition: 0.25s;
+}
+
+.socials a:hover {
+  color: #3b82f6;
+}
+
+/* ===================== BOTTOM BAR ===================== */
+.footer-bottom {
+  text-align: center;
+  padding-top: 25px;
+  border-top: 1px solid #1e293b;
+  margin-top: 30px;
+}
+
+.footer-bottom p {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* ===================== RESPONSIVE BREAKPOINTS ===================== */
+
+/* Medium screens (tablets) */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .payments img {
+    width: 40px;
+  }
+}
+
+/* Mobile screens (phones) */
+@media (max-width: 550px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-col h4 {
+    margin-top: 10px;
+  }
+
+  .payments img {
+    width: 38px;
+  }
+
+  .socials {
+    justify-content: center;
+  }
+
+  .socials a {
+    margin-right: 10px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.payment-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.payment-modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+}
+
+.payment-modal-content h2 {
+  margin-bottom: 15px;
+  color: green;
+}
+
+.payment-modal-content p {
+  margin-bottom: 20px;
+}
+
+.payment-modal-content button {
+  background: green;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.payment-modal-content button:hover {
+  background: darkgreen;
+}

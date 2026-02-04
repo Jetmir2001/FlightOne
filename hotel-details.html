@@ -1,0 +1,653 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Details</title>
+  <link rel="stylesheet" href="hotel-details.css">
+</head>
+<body>
+
+   <header>
+  <nav class="navbar">
+    <div class="brand">
+      <h1>HotelBooking</h1>
+    </div>
+
+    <ul class="nav-links">
+      
+      <li><a href="hotel.html">Hotels</a></li>
+      <li><a href="flights.html">Flights</a></li>
+      <li><a href="cars.html">Car Hire</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="cta-buttons">
+      <a href="login.html" class="btn login-btn">Login</a>
+      <a href="signup.html" class="btn signup-btn">Sign Up</a>
+    </div>
+
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+ 
+
+
+  <main class="hotel-main">
+    <!-- Hotel Info -->
+
+   <section class="hotel-info-section">
+  <!-- Hotel Images -->
+  <div class="hotel-images">
+    <img id="main-img" src="hotel1.jpg" alt="Hotel Image">
+
+    <!-- Thumbnails -->
+    <div class="thumbs">
+      <img src="hotel1.jpg" alt="Hotel Image" class="thumb">
+      <img src="hotel2.jpg" alt="Hotel Image" class="thumb">
+      <img src="hotel3.jpg" alt="Hotel Image" class="thumb">
+    </div>
+  </div>
+
+  <!-- Hotel Details -->
+  <div class="hotel-details">
+    <h2 id="hotel-name">Grand Luxury Hotel</h2>
+    <p id="hotel-location">Paris, France</p>
+    <p class="stars">⭐ 5 Stars</p>
+    <p class="facilities">
+      <strong>Facilities:</strong> Free WiFi, Pool, Spa, Breakfast included
+    </p>
+    <p class="description">
+      Experience luxury and comfort in the heart of Paris. Our rooms offer elegant design and breathtaking views.
+    </p>
+  </div>
+</section>
+
+
+   
+
+ 
+
+    <!-- Choose Room -->
+    <section class="choose-room-section">
+      <h3>Choose Your Room</h3>
+      <div class="rooms-container">
+        <div class="room-card">
+          <h4>Standard Room</h4>
+          <p>1 Queen Bed, City View</p>
+          <p class="room-price">$120 / night</p>
+          <button class="select-room" data-room="Standard Room" data-price="120">Select</button>
+        </div>
+        <div class="room-card">
+          <h4>Deluxe Room</h4>
+          <p>1 King Bed, City View</p>
+          <p class="room-price">$180 / night</p>
+          <button class="select-room" data-room="Deluxe Room" data-price="180">Select</button>
+        </div>
+        <div class="room-card">
+          <h4>Suite</h4>
+          <p>2 King Beds, Sea View</p>
+          <p class="room-price">$300 / night</p>
+          <button class="select-room" data-room="Suite" data-price="300">Select</button>
+        </div>
+      </div>
+    </section>
+
+
+<!-- ================= AMENITIES & FACILITIES ================= -->
+<section class="facilities-section">
+
+  <div class="facilities-header">
+    <h3>Amenities and Facilities</h3>
+    <div class="rating">
+      <span class="rating-label">Exceptional</span>
+      <span class="rating-score">9.1</span>
+    </div>
+  </div>
+
+  <!-- FACILITY GROUP -->
+  <div class="facility-group">
+    <h4>🌐 Languages Spoken</h4>
+    <ul>
+      <li>English</li>
+      <li>Chinese (Cantonese)</li>
+      <li>Chinese (Mandarin)</li>
+      <li>Indonesian</li>
+      <li>Malay</li>
+    </ul>
+  </div>
+
+  <div class="facility-group">
+    <h4>📶 Internet Access</h4>
+    <ul>
+      <li>Free Wi-Fi in all rooms</li>
+      <li>Wi-Fi in public areas</li>
+    </ul>
+  </div>
+
+  <div class="facility-group">
+    <h4>🏊 Things to Do & Relax</h4>
+    <ul>
+      <li>Fitness center / Gym</li>
+      <li>Swimming pool (outdoor)</li>
+      <li>Pool with view</li>
+      <li>Public bath</li>
+    </ul>
+  </div>
+
+  <div class="facility-group">
+    <h4>🧼 Cleanliness & Safety</h4>
+    <ul>
+      <li>Anti-viral cleaning products</li>
+      <li>Daily room & common area disinfection</li>
+      <li>Rooms sanitized between stays</li>
+      <li>Hand sanitizer & free face masks</li>
+      <li>Staff trained in safety protocols</li>
+      <li>Professional-grade sanitizing services</li>
+      <li>Physical distancing measures</li>
+    </ul>
+  </div>
+
+  <div class="facility-group">
+    <h4>🍽️ Dining, Drinking & Snacking</h4>
+    <ul>
+      <li>Kitchen</li>
+      <li>Kitchenette</li>
+      <li>Sanitized kitchen & tableware</li>
+    </ul>
+  </div>
+
+  <div class="facility-group">
+    <h4>🛎️ Services & Conveniences</h4>
+    <ul>
+      <li>Concierge service</li>
+      <li>Daily housekeeping</li>
+      <li>Luggage storage</li>
+      <li>Elevator</li>
+      <li>Invoice provided</li>
+      <li>Smoke-free property</li>
+      <li>Designated smoking area</li>
+    </ul>
+  </div>
+
+  <div class="facility-group">
+    <h4>👨‍👩‍👧 For the Kids</h4>
+    <ul>
+      <li>Family / child friendly</li>
+      <li>Children’s swimming pool</li>
+    </ul>
+  </div>
+
+  <div class="facility-group">
+    <h4>🔐 Access & Security</h4>
+    <ul>
+      <li>24-hour front desk & check-in</li>
+      <li>24-hour security</li>
+      <li>CCTV in common areas & outside property</li>
+      <li>Smoke alarms</li>
+      <li>Non-smoking & allergy-free rooms</li>
+    </ul>
+  </div>
+
+  <div class="facility-group">
+    <h4>🚗 Getting Around</h4>
+    <ul>
+      <li>Free car park</li>
+      <li>Paid car park available</li>
+      <li>Taxi service</li>
+    </ul>
+  </div>
+
+  <div class="facility-group">
+    <h4>🛏️ Available in All Rooms</h4>
+    <ul class="two-column">
+      <li>Air conditioning</li>
+      <li>Blackout curtains</li>
+      <li>Flat-screen TV</li>
+      <li>Washing machine</li>
+      <li>Kitchenware & refrigerator</li>
+      <li>Desk & laptop workspace</li>
+      <li>Private bathroom & walk-in shower</li>
+      <li>Slippers & toiletries</li>
+      <li>Free Wi-Fi</li>
+      <li>Seating area & sofa</li>
+      <li>Wine glasses</li>
+    </ul>
+  </div>
+
+</section>
+
+
+<!-- ================= LOCATION & MAP ================= -->
+<section class="map-section">
+  <div class="map-header">
+    <h3>Location</h3>
+    <p>See where the hotel is located</p>
+  </div>
+
+  <div class="map-container">
+    <!-- MAP -->
+    <div class="map-frame">
+      <iframe
+        src="https://www.google.com/maps?q=Paris%20France&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <!-- LOCATION DETAILS -->
+    <div class="location-details">
+      <h4>Hotel Address</h4>
+      <p>123 Avenue des Champs-Élysées, Paris, France</p>
+
+      <h4>What’s nearby</h4>
+      <ul class="nearby-list">
+        <li>
+          <span>🗼 Eiffel Tower</span>
+          <span>1.2 km</span>
+        </li>
+        <li>
+          <span>🛍️ Shopping District</span>
+          <span>500 m</span>
+        </li>
+        <li>
+          <span>🚇 Metro Station</span>
+          <span>200 m</span>
+        </li>
+        <li>
+          <span>🍽️ Restaurants & Cafés</span>
+          <span>100 m</span>
+        </li>
+        <li>
+          <span>✈️ Airport</span>
+          <span>22 km</span>
+        </li>
+      </ul>
+
+      <button class="directions-btn">Get directions</button>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ================= GUEST REVIEWS & RATINGS ================= -->
+<section class="reviews-section">
+
+  <div class="reviews-header">
+    <div>
+      <h3>Guest Reviews</h3>
+      <p>Real stays. Real opinions.</p>
+    </div>
+
+    <div class="overall-rating">
+      <span class="rating-score">9.1</span>
+      <div>
+        <strong>Exceptional</strong>
+        <p>Based on 1,284 verified reviews</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORY RATINGS -->
+  <div class="rating-categories">
+    <div class="rating-row">
+      <span>Cleanliness</span>
+      <div class="bar"><span style="width: 92%"></span></div>
+      <strong>9.2</strong>
+    </div>
+
+    <div class="rating-row">
+      <span>Location</span>
+      <div class="bar"><span style="width: 95%"></span></div>
+      <strong>9.5</strong>
+    </div>
+
+    <div class="rating-row">
+      <span>Comfort</span>
+      <div class="bar"><span style="width: 90%"></span></div>
+      <strong>9.0</strong>
+    </div>
+
+    <div class="rating-row">
+      <span>Facilities</span>
+      <div class="bar"><span style="width: 88%"></span></div>
+      <strong>8.8</strong>
+    </div>
+
+    <div class="rating-row">
+      <span>Value for money</span>
+      <div class="bar"><span style="width: 89%"></span></div>
+      <strong>8.9</strong>
+    </div>
+  </div>
+
+  <!-- REVIEWS LIST -->
+  <div class="reviews-list">
+
+    <article class="review-card">
+      <div class="review-top">
+        <strong>Sarah M.</strong>
+        <span>🇬🇧 United Kingdom</span>
+      </div>
+      <p class="review-text">
+        Excellent location, very clean rooms and friendly staff. The pool view
+        was amazing and breakfast exceeded expectations.
+      </p>
+      <div class="review-footer">
+        <span>Stayed 3 nights · Couple</span>
+        <span class="review-score">9.5</span>
+      </div>
+    </article>
+
+    <article class="review-card">
+      <div class="review-top">
+        <strong>David K.</strong>
+        <span>🇩🇪 Germany</span>
+      </div>
+      <p class="review-text">
+        Spacious rooms, modern facilities and great value for money. Would
+        definitely stay again.
+      </p>
+      <div class="review-footer">
+        <span>Stayed 5 nights · Business</span>
+        <span class="review-score">9.0</span>
+      </div>
+    </article>
+
+    <article class="review-card hidden-review">
+      <div class="review-top">
+        <strong>Emily R.</strong>
+        <span>🇺🇸 United States</span>
+      </div>
+      <p class="review-text">
+        Very comfortable stay. Staff were professional and helpful throughout
+        our visit.
+      </p>
+      <div class="review-footer">
+        <span>Stayed 2 nights · Family</span>
+        <span class="review-score">8.8</span>
+      </div>
+    </article>
+
+  </div>
+
+  <button class="show-more-reviews">Show more reviews</button>
+
+</section>
+
+
+
+
+<!-- ================= POLICIES & FINE PRINT ================= -->
+<section class="policies-section">
+
+  <h3>Policies & Fine Print</h3>
+
+  <!-- CHECK-IN / CHECK-OUT -->
+  <div class="policy-block">
+    <h4>Check-in & Check-out</h4>
+    <ul>
+      <li>Check-in: From <strong>14:00</strong></li>
+      <li>Check-out: Until <strong>12:00</strong></li>
+      <li>24-hour front desk available</li>
+    </ul>
+  </div>
+
+  <!-- CANCELLATION -->
+  <div class="policy-block">
+    <h4>Cancellation & Prepayment</h4>
+    <ul>
+      <li>Cancellation policies vary according to room type</li>
+      <li>Please check the room conditions when selecting your option</li>
+      <li>Prepayment may be required</li>
+    </ul>
+  </div>
+
+  <!-- DAMAGE / DEPOSIT -->
+  <div class="policy-block">
+    <h4>Damage Deposit</h4>
+    <ul>
+      <li>A refundable damage deposit may be required upon arrival</li>
+      <li>Deposit will be returned after inspection at check-out</li>
+    </ul>
+  </div>
+
+  <!-- CHILDREN -->
+  <div class="policy-block">
+    <h4>Children & Beds</h4>
+    <ul>
+      <li>Children of all ages are welcome</li>
+      <li>Children aged 13 years and above are considered adults</li>
+      <li>Extra beds and cribs are subject to availability</li>
+    </ul>
+  </div>
+
+  <!-- AGE -->
+  <div class="policy-block">
+    <h4>Age Restriction</h4>
+    <ul>
+      <li>No age restriction for check-in</li>
+    </ul>
+  </div>
+
+  <!-- PETS -->
+  <div class="policy-block">
+    <h4>Pets</h4>
+    <ul>
+      <li>Pets are <strong>not allowed</strong></li>
+    </ul>
+  </div>
+
+  <!-- SMOKING -->
+  <div class="policy-block">
+    <h4>Smoking</h4>
+    <ul>
+      <li>Smoking is not allowed inside the property</li>
+      <li>Designated smoking areas available</li>
+    </ul>
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="policy-block">
+    <h4>Accepted Payment Methods</h4>
+    <ul class="payment-methods">
+      <li>💳 Visa</li>
+      <li>💳 MasterCard</li>
+      <li>💳 American Express</li>
+      <li>💵 Cash</li>
+    </ul>
+  </div>
+
+  <!-- FINE PRINT -->
+  <div class="fine-print">
+    <p>
+      Please note that special requests are subject to availability and cannot
+      be guaranteed. Additional charges may apply. Guests are required to
+      present a valid photo ID and credit card upon check-in.
+    </p>
+  </div>
+
+</section>
+
+
+
+
+<!-- ================= ADVANCED PAYMENT ================= -->
+<section class="payment-section">
+
+  <h3>Secure Payment</h3>
+
+  <div class="payment-container">
+
+    <!-- BOOKING SUMMARY -->
+    <aside class="summary">
+      <h4>Your booking</h4>
+      <p id="selected-room">No room selected</p>
+      <div class="price-row">
+        <span>Room price</span>
+        <span id="total-price">$0</span>
+      </div>
+      <div class="price-row total">
+        <span>Total</span>
+        <strong id="grand-total">$0</strong>
+      </div>
+      <p class="secure-note">🔒 Secure & encrypted payment</p>
+    </aside>
+
+    <!-- PAYMENT FORM -->
+ <section class="payment-wrapper">
+
+  <!-- CARD PREVIEW -->
+  <div class="card-preview" id="cardPreview">
+    <div class="chip"></div>
+    <div class="card-number" id="previewNumber">•••• •••• •••• ••••</div>
+    <div class="card-name" id="previewName">CARDHOLDER NAME</div>
+    <div class="card-footer">
+      <span id="previewExpiry">MM/YY</span>
+      <span id="previewBrand">VISA</span>
+    </div>
+  </div>
+
+  <!-- PAYMENT FORM -->
+  <form class="payment-form" id="paymentForm">
+
+    <!-- WALLET PAY -->
+    <div class="wallets">
+      <button type="button" class="apple-pay"> Pay</button>
+      <button type="button" class="google-pay">Google Pay</button>
+    </div>
+
+    <div class="divider">or pay with card</div>
+
+    <!-- CARD NAME -->
+    <div class="form-group">
+      <label>Cardholder name</label>
+      <input type="text" id="cardName" placeholder="John Smith" required>
+      <small class="error"></small>
+    </div>
+
+    <!-- CARD NUMBER -->
+    <div class="form-group">
+      <label>Card number</label>
+      <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+      <small class="error"></small>
+    </div>
+
+    <!-- EXPIRY + CVV -->
+    <div class="row">
+      <div class="form-group">
+        <label>Expiry</label>
+        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+      </div>
+
+      <div class="form-group">
+        <label>CVV</label>
+        <input type="password" id="cvv" placeholder="123" maxlength="4" required>
+      </div>
+    </div>
+
+    <!-- SAVE CARD -->
+    <label class="save-card">
+      <input type="checkbox" id="saveCard">
+      Save this card for future bookings
+    </label>
+
+    <button type="submit" class="pay-btn">Pay securely</button>
+
+    <p class="security">🔒 PCI-DSS compliant · Encrypted payment</p>
+
+  </form>
+</section>
+
+<!-- LOADING -->
+<div class="overlay" id="loading">
+  <div class="spinner"></div>
+  <p>Processing payment…</p>
+</div>
+
+<!-- SUCCESS -->
+<div class="overlay success" id="success">
+  <h2>✅ Payment Successful</h2>
+  <p>Your booking is confirmed.</p>
+  <button onclick="location.reload()">Done</button>
+</div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+  </main>
+
+
+
+
+
+
+  <!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- LOGO & DESCRIPTION -->
+    <div class="footer-brand">
+      <h2>TravelLux</h2>
+      <p>Your trusted travel booking partner. Find hotels, flights, and car rentals worldwide.</p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-links">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#">Hotels</a></li>
+        <li><a href="#">Flights</a></li>
+        <li><a href="#">Car Hire</a></li>
+        <li><a href="#">Packages</a></li>
+      </ul>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="footer-links">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Booking Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- NEWSLETTER & SOCIAL -->
+    <div class="footer-newsletter">
+      <h4>Newsletter</h4>
+      <p>Subscribe for deals & offers</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      
+    </div>
+
+  </div>
+
+  <!-- COPYRIGHT -->
+  <div class="footer-bottom">
+    <p>© 2025 TravelLux. All rights reserved. <a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Cookies</a></p>
+  </div>
+</footer>
+
+
+  <script src="hotel-details.js"></script>
+</body>
+</html>

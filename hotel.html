@@ -1,0 +1,183 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotels — SkyBooking</title>
+  <link rel="stylesheet" href="hotel.css" />
+  <!-- Add Leaflet CSS in <head> -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="logo">SkyBooking</div>
+
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+
+    <nav id="navMenu">
+      <a href="hotel.html">Hotels</a>
+      <a  href="results.html">Flights</a>
+      <a  href="cars.html">Car rental</a>
+      
+     
+    </nav>
+
+    <button class="btn1">Sign Up</button>
+  </header>
+
+  <!-- ================= SEARCH BAR ================= -->
+  <section class="search-bar">
+    <input type="text" id="searchInput" placeholder="Where are you going?" />
+    <input type="date" />
+    <input type="date" />
+
+    <!-- Guest Selector -->
+    <div class="guest-selector" id="guestSelector">
+      <label id="guestLabel">
+        Guests & Rooms: 1 Adult, 0 Children, 1 Room
+        <span class="arrow" id="guestArrow">&#9662;</span>
+      </label>
+
+      <div class="guest-dropdown" id="guestDropdown">
+        <div class="guest-controls">
+
+          <div>
+            <span>Adults</span>
+            <button class="minus" data-type="adults">-</button>
+            <span id="adultsCount">1</span>
+            <button class="plus" data-type="adults">+</button>
+          </div>
+
+          <div>
+            <span>Children</span>
+            <button class="minus" data-type="children">-</button>
+            <span id="childrenCount">0</span>
+            <button class="plus" data-type="children">+</button>
+          </div>
+
+          <div>
+            <span>Rooms</span>
+            <button class="minus" data-type="rooms">-</button>
+            <span id="roomsCount">1</span>
+            <button class="plus" data-type="rooms">+</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <button id="searchBtn">Search</button>
+  </section>
+
+ 
+
+
+  <!-- ================= SORT BAR ================= -->
+  <div class="sort-bar">
+    <label>Sort by:</label>
+    <select id="sortSelect">
+      <option value="default">Recommended</option>
+      <option value="priceLow">Price: Low → High</option>
+      <option value="priceHigh">Price: High → Low</option>
+      <option value="stars">Star Rating</option>
+      <option value="review">Review Score</option>
+    </select>
+
+   
+  </div>
+
+  <!-- ================= MAIN LAYOUT ================= -->
+  <main class="layout">
+
+    <!-- ========== LEFT FILTER PANEL ========== -->
+   <aside class="filters">
+
+  <h3>Filter by</h3>
+
+  <!-- PRICE -->
+  <div class="filter-block price-filter">
+    <h4>Price per night</h4>
+    <input type="range" min="20" max="500" value="500" id="priceRange">
+    <span id="priceValue">Up to €500</span>
+  </div>
+
+  <!-- STAR RATING -->
+  <div class="filter-block star-filter">
+    <h4>Star Rating</h4>
+    <label class="pill"><input type="checkbox" class="starCheck" value="5"><span>★★★★★</span></label>
+    <label class="pill"><input type="checkbox" class="starCheck" value="4"><span>★★★★</span></label>
+    <label class="pill"><input type="checkbox" class="starCheck" value="3"><span>★★★</span></label>
+  </div>
+
+  <!-- FACILITIES -->
+  <div class="filter-block facility-filter">
+    <h4>Facilities</h4>
+    <label class="pill"><input type="checkbox" class="facilityCheck" value="wifi"><span>WiFi</span></label>
+    <label class="pill"><input type="checkbox" class="facilityCheck" value="parking"><span>Parking</span></label>
+    <label class="pill"><input type="checkbox" class="facilityCheck" value="pool"><span>Pool</span></label>
+    <label class="pill"><input type="checkbox" class="facilityCheck" value="spa"><span>Spa</span></label>
+    <label class="pill"><input type="checkbox" class="facilityCheck" value="gym"><span>Fitness</span></label>
+  </div>
+
+  <!-- REVIEW SCORE -->
+  <div class="filter-block review-filter">
+    <h4>Review Score</h4>
+    <label class="pill"><input type="checkbox" class="scoreCheck" value="9"><span>Wonderful 9+</span></label>
+    <label class="pill"><input type="checkbox" class="scoreCheck" value="8"><span>Very Good 8+</span></label>
+    <label class="pill"><input type="checkbox" class="scoreCheck" value="7"><span>Good 7+</span></label>
+  </div>
+
+  <!-- POPULAR FILTERS -->
+  <div class="filter-block popular-filter">
+    <h4>Popular Filters</h4>
+    <label class="pill"><input type="checkbox" class="popularCheck" value="breakfast"><span>Breakfast included</span></label>
+    <label class="pill"><input type="checkbox" class="popularCheck" value="freeCancel"><span>Free cancellation</span></label>
+    <label class="pill"><input type="checkbox" class="popularCheck" value="payLater"><span>Pay at property</span></label>
+    <label class="pill"><input type="checkbox" class="popularCheck" value="petFriendly"><span>Pet-friendly</span></label>
+    <label class="pill"><input type="checkbox" class="popularCheck" value="24hReception"><span>24/7 reception</span></label>
+  </div>
+
+  <!-- HOTEL TYPE -->
+  <div class="filter-block type-filter">
+    <h4>Hotel Type</h4>
+    <label class="pill"><input type="checkbox" class="typeCheck" value="hotel"><span>Hotel</span></label>
+    <label class="pill"><input type="checkbox" class="typeCheck" value="apartment"><span>Apartment</span></label>
+    <label class="pill"><input type="checkbox" class="typeCheck" value="hostel"><span>Hostel</span></label>
+    <label class="pill"><input type="checkbox" class="typeCheck" value="resort"><span>Resort</span></label>
+  </div>
+
+</aside>
+
+    <!-- ========== HOTEL RESULTS LIST ========== -->
+    <section class="hotel-results" id="hotelList"></section>
+
+  </main>
+
+  <!-- ========== HOTEL RESULTS LIST ========== -->
+<section class="hotel-results" id="hotelList"></section>
+
+
+
+
+
+
+
+
+  <script src="hotel.js"></script>
+
+
+  <!-- Map Modal -->
+<div id="mapModal" class="map-modal">
+  <div class="map-modal-content">
+    <span class="close">&times;</span>
+    <div id="map" style="width:100%; height:500px;"></div>
+  </div>
+</div>
+
+</body>
+</html>

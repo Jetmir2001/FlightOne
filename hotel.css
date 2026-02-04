@@ -1,0 +1,677 @@
+ /* =================================== GLOBAL STYLES =================================== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(to bottom, #f5f7fa, #e0e7ff);
+
+}
+
+/* =================================== NAVBAR =================================== */
+.logo {
+  color: #ffffff;
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.btn1 {
+  padding: 10px 20px;
+    background: linear-gradient(90deg, #0071c2, #005f9e);
+
+  color: white;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn1:hover {
+    background: linear-gradient(90deg, #0050a0, #003580);
+
+  transition: 0.3s;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #062336, #012a47);
+ 
+  padding: 18px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar nav a {
+  margin-right: 20px;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.navbar nav a:hover {
+  color: #0071c2;
+}
+
+/* =================================== SEARCH BAR =================================== */
+.search-bar {
+     
+background: linear-gradient(90deg, #062336, #012a47);
+  padding: 20px;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-bar input,
+.search-bar button {
+  padding: 12px 15px;
+  font-size: 16px;
+  border-radius: 20px;
+  border: 1px solid #0071c2;
+}
+
+.search-bar input[type="date"] {
+  max-width: 150px;
+}
+
+.search-bar button {
+  background: #003580;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.search-bar button:hover {
+  background: #0050a0;
+}
+
+/* =================================== GUEST SELECTOR =================================== */
+.guest-selector {
+  position: relative;
+  cursor: pointer;
+  max-width: 500px;
+}
+
+.guest-selector label {
+  padding: 12px  15px;
+  
+  display: flex;
+  justify-content: space-between;
+  border-radius: 20px;
+  border: 1px solid #0071c2;
+  background: white;
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+.guest-dropdown {
+  position: absolute;
+  top: 110%;
+  width: 100%;
+  background: white;
+  border: 2px solid #0071c2;
+  border-radius: 6px;
+  padding: 10px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.guest-dropdown.open {
+  max-height: 200px;
+  opacity: 1;
+}
+
+.guest-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.guest-controls div {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  gap: 5px;
+  border: 1px solid #0071c2;
+  border-radius: 6px;
+}
+
+.guest-dropdown button {
+  width: 25px;
+  height: 25px;
+  background: #0071c2;
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.guest-dropdown button:hover {
+  background: #003580;
+}
+
+
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+
+
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+  .navbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: #012a47;
+    padding: 10px 0;
+  }
+
+  .navbar nav a {
+    padding: 12px;
+    text-align: center;
+  }
+
+  .navbar nav.active {
+    display: flex;
+  }
+
+  .btn1 {
+    width: 100%;
+  }
+
+  /* SEARCH BAR */
+  .search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-bar input[type="date"] {
+    max-width: 100%;
+  }
+
+  .guest-selector {
+    max-width: 100%;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =================================== SORT BAR =================================== */
+.sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 20px;
+}
+
+.sort-bar select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 2px solid #0071c2;
+  font-size: 15px;
+}
+
+/* =================================== MAIN LAYOUT =================================== */
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* =================================== FILTER PANEL =================================== */
+/* ================= FILTERS ================= */
+.filters {
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 20px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* HEADINGS */
+.filters h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #0071c2;
+  margin-bottom: 14px;
+}
+
+.filter-block {
+  margin-bottom: 18px;
+}
+
+.filter-block h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0071c2;
+  margin-bottom: 8px;
+}
+
+/* PILL CHECKBOXES */
+.pill {
+  display: inline-block;
+  margin: 4px 4px 4px 0;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 20px;
+  padding: 6px 12px;
+  background: #f9fafb;
+  border: 1px solid #d1d5db;
+  transition: all 0.2s ease;
+}
+
+.pill input {
+  display: none;
+}
+
+.pill input:checked + span {
+  background: #0071c2;
+  color: white;
+  border-color: #0071c2;
+}
+
+.pill span {
+  display: inline-block;
+}
+
+.pill:hover span {
+  background: #e0f0ff;
+}
+
+/* PRICE RANGE */
+.price-filter input[type="range"] {
+  width: 100%;
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: 4px;
+  background: #d1d5db;
+  outline: none;
+  margin-bottom: 6px;
+}
+
+.price-filter input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0071c2;
+  border: 2px solid #fff;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+
+
+.price-filter input:active::-webkit-slider-thumb {
+  background: #005f9e;
+}
+
+#priceValue {
+  font-size: 13px;
+  color: #555;
+  display: block;
+}
+
+
+/* ACTIVE PILL */
+.pill input:checked + span {
+  background: #0071c2;        /* main color */
+  color: white;
+  border-color: #0050a0;      /* slightly darker border for depth */
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* subtle 3D effect */
+  transform: scale(1.05);     /* slight pop */
+  transition: all 0.2s ease;
+}
+
+/* HOVER EFFECT (even if checked) */
+.pill:hover span {
+  background: #005f9e;
+  color: white;
+  border-color: #004a7c;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* =================================== HOTEL RESULTS =================================== */
+.hotel-results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* HOTEL CARD */
+/* ================= HOTEL CARD ================= */
+
+/* ================= HOTEL CARD ================= */
+/* HOTEL CARD */
+.hotel-card {
+  background: white;
+  display: grid;
+  grid-template-columns: 240px 1fr 220px;
+  max-width: 900px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s;
+}
+
+.hotel-card:hover {
+  transform: scale(1.02);
+}
+
+.hotel-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hotel-info {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hotel-info h2 {
+  font-size: 22px;
+  color: #011a2b;
+  margin: 0;
+}
+
+.location {
+  font-size: 14px;
+  color: #444;
+  margin: 5px 0;
+}
+
+.tag {
+   background: #d9f0ff;
+  color: #006daa;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.facilities,
+.guests-info {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* PRICE BOX */
+.price-box {
+  padding: 15px;
+  border-left: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rating-box {
+  background: #003580;
+  padding: 8px 10px;
+  color: white;
+  border-radius: 6px;
+  font-weight: bold;
+  width: fit-content;
+  margin-bottom: 5px;
+}
+
+.price-box h3 {
+  color: #333;
+  margin: 0;
+}
+
+.price-box button {
+  padding: 10px;
+  background: #011d30;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.price-box button:hover {
+  background: #003580;
+}
+
+/* =================================== RESPONSIVE =================================== */
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hotel-card {
+    grid-template-columns: 1fr;
+  }
+
+  .price-box {
+    border-left: none;
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#mapToggleBtn {
+  padding: 12px 15px;
+  font-size: 16px;
+  border-radius: 20px;
+  border: 1px solid #0071c2;
+  background: #003580;
+  color: white;
+  cursor: pointer;
+}
+
+
+/* =================================== MAP SECTION =================================== */
+/* ================= MAP MODAL ================= */
+.map-modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5); /* semi-transparent overlay */
+}
+
+.map-modal-content {
+  background-color: #fff;
+  margin: 50px auto;
+  padding: 0;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 1000px;
+  overflow: hidden;
+  position: relative;
+}
+
+.map-modal .close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  z-index: 10;
+}
+
+
+
+/* Media width responsive */
+@media (max-width: 1000px) {
+  .filters {
+    position: relative;
+    top: 0;
+    max-height: none;
+    margin-bottom: 15px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .filters {
+    border-radius: 0;
+    box-shadow: none;
+    padding: 14px;
+  }
+
+  .filters h3 {
+    font-size: 20px;
+  }
+}
+
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .hotel-card {
+    max-width: 100%;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .hotel-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hotel-card img {
+    height: 180px;
+  }
+
+  .hotel-info h2 {
+    font-size: 18px;
+  }
+
+  .location,
+  .facilities,
+  .guests-info {
+    font-size: 13px;
+  }
+
+  .price-box {
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .price-box button {
+    width: 100%;
+  }
+
+  .rating-box {
+    margin: 0 auto 6px;
+  }
+}
+
+
+.price-box h3 {
+  font-size: 18px;
+}
+
+@media (max-width: 600px) {
+  .price-box h3 {
+    font-size: 16px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .map-modal-content {
+    margin: 20px auto;
+    width: 95%;
+    height: 85vh;
+  }
+}
+
+
+
+@media (max-width: 600px) {
+  .pill {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  .filter-block h4 {
+    font-size: 14px;
+  }
+}
+
